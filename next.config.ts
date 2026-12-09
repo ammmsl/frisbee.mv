@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async rewrites() {
+    // UFA 2026 Wrapped is a static page in public/UFAwrapped2026/; Next won't serve a folder's index.html by itself
+    return [{ source: '/UFAwrapped2026', destination: '/UFAwrapped2026/index.html' }]
+  },
   async headers() {
     return [
       {

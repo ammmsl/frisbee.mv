@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UFA 2026 Wrapped</title>
-<link rel="icon" type="image/png" href="ufa.png">
+<link rel="icon" type="image/png" href="/UFAwrapped2026/ufa.png">
+<meta property="og:url" content="https://www.frisbee.mv/UFAwrapped2026">
+<meta property="og:image" content="https://www.frisbee.mv/UFAwrapped2026/ufa.png">
 <meta property="og:title" content="UFA 2026 Wrapped">
 <meta property="og:description" content="Your year on the turf with the Ultimate Frisbee Association. Search your name and get your 2026 jersey card.">
 <meta name="theme-color" content="#0a3340">
@@ -18,7 +20,6 @@
    COLOUR and TYPE: UFA logo teal-to-blue on deep lagoon, white, one coral accent; Anton jersey lettering, Barlow body.
    LAYOUT: search + card first; then club bands: numbers, growth, heatmap, leaders, chat awards. */
 :root{color-scheme:light dark;--bg:light-dark(#eef5f3,#071f25);--ink:light-dark(#0b2a31,#e8f3f1);--soft:light-dark(#4c6a70,#9dbdc0);--panel:light-dark(#ffffff,#0d2f37);--line:light-dark(#d3e3e0,#1d4750);--teal:#2fb3a1;--blue:#3a8fc1;--coral:#ff7a59;--tealink:light-dark(#127a6d,#5fd3c1)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:.01em}
@@ -54,15 +55,15 @@ button,input{font:inherit}
 </style>
 <header class="band" style="padding-bottom:0">
  <div class="wrap">
-  <div class="top"><img src="ufa.png" alt="Ultimate Frisbee Association"><span class="note" style="margin:0">@frisbee.mv</span></div>
+  <div class="top"><img src="/UFAwrapped2026/ufa.png" alt="Ultimate Frisbee Association"><span class="note" style="margin:0">@frisbee.mv</span></div>
   <div class="hero">
    <div>
     <h1>Your 2026<br><span>on the turf</span></h1>
     <p class="lede">Every Tuesday and Friday at Vili turf, every sign-up list, every 2am message. Find your name to get your jersey.</p>
     <form class="search" id="sf" autocomplete="off">
      <label for="q">Search your name</label>
-     <input id="q" type="search" placeholder="e.g. Piko, Saya, Fauz…" aria-autocomplete="list" aria-controls="sug">
-     <div class="sug" id="sug" hidden></div>
+     <input id="q" type="search" placeholder="e.g. Piko, Saya, Fauz…" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="sug">
+     <div class="sug" id="sug" role="listbox" aria-label="Matching players" hidden></div>
     </form>
     <div class="chips" id="chips"></div>
     <p class="note" id="srcnote">Attendance from the UFA payment records; teammates, sign-up speed and chat stats from the Frisbee WhatsApp group.</p>
@@ -73,26 +74,26 @@ button,input{font:inherit}
 </header>
 
 <style>
-.jersey{--c1:#2fb3a1;--c2:#3a8fc1;--gr:#0a3340;--pill:#ff7a59;--pillink:#2a0d05;--lab:#8fe3d6;width:100%;max-width:400px;aspect-ratio:9/16;margin:0 auto;border-radius:26px;overflow:hidden;position:relative;color:#fff;background:var(--gr);font-family:Barlow,sans-serif;display:flex;flex-direction:column;box-shadow:0 24px 50px rgb(4 30 36/.35)}
+.jersey{container-type:inline-size;--c1:#2fb3a1;--c2:#3a8fc1;--gr:#0a3340;--pill:#ff7a59;--pillink:#2a0d05;--lab:#8fe3d6;width:100%;max-width:400px;aspect-ratio:9/16;margin:0 auto;border-radius:26px;overflow:hidden;position:relative;color:#fff;background:var(--gr);font-family:Barlow,sans-serif;display:flex;flex-direction:column;box-shadow:0 24px 50px rgb(4 30 36/.35)}
 .jersey .sky{position:absolute;inset:0 0 auto 0;height:60%;background:linear-gradient(160deg,var(--c1) 0%,var(--c2) 68%,var(--gr) 100%)}
 .jersey .stk{position:absolute;inset:0;pointer-events:none}
 .jersey .stk img{position:absolute;display:block}
-.jersey .disc{position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;border:2px solid rgb(255 255 255/.25);box-shadow:inset 0 0 0 26px rgb(255 255 255/.06)}
-.jersey .in{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;padding:22px 22px 18px}
+.jersey .disc{position:absolute;right:-17.5cqw;top:-17.5cqw;width:60cqw;height:60cqw;border-radius:50%;border:0.5cqw solid rgb(255 255 255/.25);box-shadow:inset 0 0 0 6.5cqw rgb(255 255 255/.06)}
+.jersey .in{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;padding:5.5cqw 5.5cqw 4.5cqw}
 .jersey .hd{display:flex;justify-content:space-between;align-items:center}
-.jersey .hd img{height:38px;width:auto}
-.jersey .yr{font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;background:rgb(0 0 0/.22);padding:6px 10px;border-radius:99px}
-.jersey .nm{font:400 clamp(34px,10vw,46px)/1 Anton,sans-serif;text-align:center;margin-top:16px;letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
-.jersey .no{font:400 clamp(120px,36vw,160px)/.9 Anton,sans-serif;text-align:center;text-shadow:0 6px 0 rgb(0 0 0/.18)}
-.jersey .nol{text-align:center;font:600 14px/1.2 Barlow,sans-serif;opacity:.92}
-.jersey .word{align-self:center;margin-top:12px;background:var(--pill);color:var(--pillink);font:400 24px/1 Anton,sans-serif;padding:9px 18px 8px;border-radius:12px;letter-spacing:.03em;border:3px solid #fff;transform:rotate(-3deg);position:relative}
-.jersey .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:auto}
-.jersey .st{background:rgb(255 255 255/.1);border:1.5px solid rgb(255 255 255/.16);border-radius:14px;padding:9px 11px;position:relative}
+.jersey .hd img{height:9.5cqw;width:auto}
+.jersey .yr{font:700 3.25cqw/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;background:rgb(0 0 0/.22);padding:1.5cqw 2.5cqw;border-radius:24.75cqw}
+.jersey .nm{font:400 11.5cqw/1 Anton,sans-serif;text-align:center;margin-top:4cqw;letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
+.jersey .no{font:400 40cqw/.9 Anton,sans-serif;text-align:center;text-shadow:0 1.5cqw 0 rgb(0 0 0/.18)}
+.jersey .nol{text-align:center;font:600 3.5cqw/1.2 Barlow,sans-serif;opacity:.92}
+.jersey .word{align-self:center;margin-top:3cqw;background:var(--pill);color:var(--pillink);font:400 6cqw/1 Anton,sans-serif;padding:2.25cqw 4.5cqw 2cqw;border-radius:3cqw;letter-spacing:.03em;border:0.75cqw solid #fff;transform:rotate(-3deg);position:relative}
+.jersey .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5cqw;margin-top:auto}
+.jersey .st{background:rgb(255 255 255/.1);border:0.375cqw solid rgb(255 255 255/.16);border-radius:3.5cqw;padding:2.25cqw 2.75cqw;position:relative}
 .jersey .st:nth-child(1){transform:rotate(-1.2deg)}.jersey .st:nth-child(4){transform:rotate(1deg)}.jersey .st:nth-child(5){transform:rotate(-.8deg)}
-.jersey .st b{display:block;font:700 11px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.05em;color:var(--lab)}
-.jersey .st span{display:block;font:600 16px/1.15 Barlow,sans-serif;margin-top:3px;overflow-wrap:anywhere}
-.jersey .st i{font-style:normal;font-size:12px;opacity:.75;display:block;margin-top:1px}
-.jersey .ft{display:flex;justify-content:space-between;font:600 12px/1 Barlow,sans-serif;opacity:.75;margin-top:12px}
+.jersey .st b{display:block;font:700 2.75cqw/1.1 'Barlow Condensed',sans-serif;letter-spacing:.05em;color:var(--lab)}
+.jersey .st span{display:block;font:600 4cqw/1.15 Barlow,sans-serif;margin-top:0.75cqw;overflow-wrap:anywhere}
+.jersey .st i{font-style:normal;font-size:3cqw;opacity:.75;display:block;margin-top:0.25cqw}
+.jersey .ft{display:flex;justify-content:space-between;font:600 3cqw/1 Barlow,sans-serif;opacity:.75;margin-top:3cqw}
 .under{max-width:400px;margin:14px auto 0}
 .btn{min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
 .btn.alt{background:none;color:var(--ink);border:1.5px solid var(--line)}
@@ -121,11 +122,6 @@ button,input{font:inherit}
 .grow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:24px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
 .card h3{font-size:24px;margin-bottom:12px}
-.bars .r{display:grid;grid-template-columns:48px minmax(0,1fr) 56px;gap:10px;align-items:center;margin:8px 0;font-weight:600}
-.bars .t{height:22px;border-radius:6px;background:color-mix(in srgb,var(--line) 60%,transparent);overflow:hidden}
-.bars .f{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--teal),var(--blue))}
-.bars .f.old{background:var(--soft);opacity:.45}
-.bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .big{font:400 clamp(44px,7vw,64px)/1 Anton,sans-serif;color:var(--tealink)}
 .delta{font:400 34px/1 Anton,sans-serif;color:var(--coral);margin:0 0 8px}.delta span{font:600 15px Barlow,sans-serif;color:var(--soft)}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;height:200px}
@@ -171,12 +167,7 @@ button,input{font:inherit}
 .hm .wx{font-size:13px;opacity:.85}
 .tiles{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
 .tiles i{width:24px;height:24px;border-radius:6px;background:var(--tc);box-shadow:0 0 10px 1px color-mix(in srgb,var(--tc) 70%,transparent);display:grid;place-items:center;font:700 10px/1 Barlow,sans-serif;font-style:normal;color:#1a0f08}
-.tl{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:0}
-.tl li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:18px;padding:14px 0;border-top:1px solid var(--line)}
-.tl time{font:400 22px/1.1 Anton,sans-serif;color:var(--coral);white-space:nowrap}
-.tl b{display:block}
-.tl span{color:var(--soft);font-size:15px}
-@media(max-width:520px){.tl li{grid-template-columns:minmax(0,1fr);gap:4px}.heat{grid-template-columns:repeat(2,minmax(0,1fr))}.hm h3{font-size:19px}}
+@media(max-width:520px){.heat{grid-template-columns:repeat(2,minmax(0,1fr))}.hm h3{font-size:19px}}
 </style>
 <section class="band">
  <div class="wrap">
@@ -235,9 +226,11 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 const MONF=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const slug=n=>String(n).toLowerCase().replace(/[^a-z0-9-]/g,'');
 const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);return d+' '+MON[m-1]+' '+y};
-let D=null,byS={},cur=null;
+let D=null,byS={},sid={},cur=null;
+const look=h=>{try{h=decodeURIComponent(h)}catch(e){}return byS[h]||byS[slug(h)]};
+const open=v=>{$('#sug').hidden=!v;$('#q').setAttribute('aria-expanded',v)};
 
-function ago(m){if(m<60)return m+' min';if(m<1440)return Math.round(m/60)+' h';const d=Math.round(m/1440);return d+(d===1?' day':' days')}
+function ago(m){m=Math.round(m);if(m<60)return m+' min';const h=Math.round(m/60);if(h<24)return h+' h';const d=Math.round(m/1440);return d+(d===1?' day':' days')}
 function dayType(p){if(p.tue>p.fri*1.2)return['Tuesday person',p.tue+' Tue vs '+p.fri+' Fri'];if(p.fri>p.tue*1.2)return['Friday person',p.fri+' Fri vs '+p.tue+' Tue'];return['Tue + Fri regular',p.tue+' Tue · '+p.fri+' Fri']}
 function badge(p){if(p.rookie)return['Rookie of 2026','first session '+fmtD(p.first)];if(p.first<'2024-02-01')return['OG','on the books since day one'];const [y,m]=p.first.split('-');return['Since '+MON[+m-1]+' '+y,p.all+' sessions all-time']}
 
@@ -254,18 +247,19 @@ const PAL={gold:{c1:'#ffc93c',c2:'#ff7a59',gr:'#3a160b',pill:'#2fb3a1',pillink:'
  sea:{c1:'#5fb4ff',c2:'#3a6fd8',gr:'#0f1f45',pill:'#ffe14d',pillink:'#3a2700',lab:'#b5dcff',d1:'#ff7a59',d2:'#ffe14d',sp:'#ffe14d'},
  teal:{c1:'#2fb3a1',c2:'#3a8fc1',gr:'#0a3340',pill:'#ff7a59',pillink:'#2a0d05',lab:'#8fe3d6',d1:'#ff7a59',d2:'#ffe14d',sp:'#ffe14d'}};
 const WP={Legendary:'gold',Unstoppable:'gold',Debut:'pink',Vibes:'pink','Level Up':'lime',Consistent:'lime',Reliable:'lime',Comeback:'sea',Sequel:'sea','Main Character':'gold',Chill:'sea',Nocturnal:'sea'};
-const img=(svg,css)=>`<img alt="" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}" style="${css}">`;
+// explicit width/height: without them html2canvas draws the SVG at the 300x150 default and crops it in the saved image
+const img=(svg,css)=>`<img alt="" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg.replace(/viewBox='0 0 (\d+) (\d+)'/,"width='$1' height='$2' $&"))}" style="${css}">`;
 function stickers(P,seed){
  const r=i=>((seed*9301+i*49297)%233280)/233280;
  const rot=i=>Math.round(r(i)*30-15);
  return `<div class="stk">`+
-  img(SK.disc(P.d1),`right:-14px;top:112px;width:112px;transform:rotate(${-14+rot(1)/3}deg)`)+
-  img(SK.spark(P.sp),`left:16px;top:150px;width:38px;transform:rotate(${rot(2)}deg)`)+
-  img(SK.spark(P.sp),`right:96px;top:78px;width:22px`)+
-  img(SK.palm(),`left:-18px;top:236px;width:96px;transform:rotate(${-6+rot(3)/3}deg)`)+
-  img(SK.jersey(P.pill,P.num),`right:10px;top:286px;width:58px;transform:rotate(${rot(4)}deg)`)+
-  img(SK.disc(P.d2),`right:-26px;top:388px;width:96px;transform:rotate(${18+rot(5)/2}deg)`)+
-  img(SK.wave(P.c1),`left:6px;top:404px;width:74px;transform:rotate(${rot(6)/2}deg)`)+
+  img(SK.disc(P.d1),`right:-3.5cqw;top:28cqw;width:28cqw;transform:rotate(${-14+rot(1)/3}deg)`)+
+  img(SK.spark(P.sp),`left:4cqw;top:37.5cqw;width:9.5cqw;transform:rotate(${rot(2)}deg)`)+
+  img(SK.spark(P.sp),`right:24cqw;top:19.5cqw;width:5.5cqw`)+
+  img(SK.palm(),`left:-4.5cqw;top:59cqw;width:24cqw;transform:rotate(${-6+rot(3)/3}deg)`)+
+  img(SK.jersey(P.pill,P.num),`right:2.5cqw;top:71.5cqw;width:14.5cqw;transform:rotate(${rot(4)}deg)`)+
+  img(SK.disc(P.d2),`right:-6.5cqw;top:97cqw;width:24cqw;transform:rotate(${18+rot(5)/2}deg)`)+
+  img(SK.wave(P.c1),`left:1.5cqw;top:101cqw;width:18.5cqw;transform:rotate(${rot(6)/2}deg)`)+
  `</div>`;
 }
 
@@ -273,10 +267,10 @@ function card(p){
  const t=dayType(p),b=badge(p);
  const P={...PAL[WP[p.word]||'teal'],num:p.s};let seed=0;for(const ch of p.n)seed=(seed*31+ch.charCodeAt(0))%9973;
  const mate=p.mate?[p.mate,'same team '+p.mateN+'×']:['Free agent','not on a picked team yet'];
- const spd=p.speedLabel?[p.speedLabel,p.delay<1?'posts the list':'~'+ago(p.delay)+' after it drops']:['Mystery','not on enough lists'];
+ const spd=p.speedLabel?[p.speedLabel,p.delay!=null&&p.delay<1?'posts the list':'~'+ago(p.delay)+' after it drops']:['Mystery','not on enough lists'];
  const st=(k,v,i)=>`<div class="st"><b>${esc(k)}</b><span>${esc(v)}</span><i>${esc(i)}</i></div>`;
  return `<div class="jersey" id="jersey" style="--c1:${P.c1};--c2:${P.c2};--gr:${P.gr};--pill:${P.pill};--pillink:${P.pillink};--lab:${P.lab}"><div class="sky"></div><div class="disc"></div>${stickers(P,seed)}<div class="in">
- <div class="hd"><img src="ufa.png" alt="UFA"><span class="yr">2026 WRAPPED</span></div>
+ <div class="hd"><img src="/UFAwrapped2026/ufa.png" alt="UFA"><span class="yr">2026 WRAPPED</span></div>
  <div class="nm">${esc(p.n)}</div>
  <div class="no">${esc(p.s)}</div>
  <div class="nol">sessions · #${esc(p.rank)} in attendance</div>
@@ -288,7 +282,7 @@ function card(p){
 
 function show(p,push){
  cur=p;
- $('#cardslot').innerHTML=card(p)+`<div class="under"><div class="row"><button class="btn" id="save">Save to gallery</button><button class="btn alt" id="rand">Someone else</button></div><p class="note" id="savemsg" aria-live="polite"></p>${p.pending>0?`<div class="nudge">Psst, ${esc(p.n)}: you have <b>MVR ${esc(p.pending.toFixed(2))}</b> pending on the field fees. No rush, but the turf doesn&#39;t pay for itself — <a href="https://ammmsl.github.io/UFApayPLS/?user=${encodeURIComponent(p.n)}">check your balance</a>.</div>`:''}</div>`;
+ $('#cardslot').innerHTML=card(p)+`<div class="under"><div class="row"><button class="btn" id="save">Save to gallery</button><button class="btn alt" id="rand">Someone else</button></div><p class="note" id="savemsg" aria-live="polite"></p>${p.pending>0?`<div class="nudge">Psst, ${esc(p.n)}: you have <b>MVR ${esc(p.pending.toFixed(2))}</b> pending on the field fees. No rush, but the turf doesn&#39;t pay for itself — <a href="/pickup/payments?user=${encodeURIComponent(p.n)}">check your balance</a>.</div>`:''}</div>`;
  $('#save').onclick=save; $('#rand').onclick=()=>{const a=D.players;show(a[Math.floor(Math.random()*a.length)],true)};
  const t=dayType(p),b=badge(p);
  $('#you').hidden=false;
@@ -302,40 +296,38 @@ function show(p,push){
   ['IRON STREAK',p.streak+' in a row','Your longest run of sessions without missing one.'],
   ['ANCHOR FACTOR',p.anchor+' small sessions','Sessions you came to when 15 or fewer people turned up.'],
   ['TUE OR FRI',t[0],t[1]+'.'],
-  ['SIGN-UP SPEED',p.speedLabel||'Mystery',p.speedLabel?(p.delay<1?'You\u2019re usually the one posting the list in the first place.':'Your name usually goes up about '+ago(p.delay)+' after the list is posted.')+(p.clock?' You mostly sign up in the '+p.clock+'.':'')+(p.firstN?' First name on the list '+p.firstN+(p.firstN===1?' time.':' times.'):''):'You weren’t on enough lists for us to time you.'],
+  ['SIGN-UP SPEED',p.speedLabel||'Mystery',p.speedLabel?(p.delay!=null&&p.delay<1?'You\u2019re usually the one posting the list in the first place.':'Your name usually goes up about '+ago(p.delay)+' after the list is posted.')+(p.clock?' You mostly sign up in the '+p.clock+'.':'')+(p.firstN?' First name on the list '+p.firstN+(p.firstN===1?' time.':' times.'):''):'You weren’t on enough lists for us to time you.'],
   ['CHAT PERSONA',p.persona,p.personaWhy+' '+p.msgs+' messages this year.'],
   ['BEST MONTH',MONF[p.month-1],'Your most-attended month.'],
   [b[0].toUpperCase(),p.all+' sessions',b[1]+'. All-time count since our records began in 2024.']];
  $('#det').innerHTML=items.map(i=>`<div><b>${esc(i[0])}</b><strong>${esc(i[1])}</strong><p>${esc(i[2])}</p></div>`).join('');
- if(push){try{history.replaceState(null,'','#'+slug(p.n))}catch(e){location.hash=slug(p.n)}}
+ if(push){try{history.replaceState(null,'','#'+sid[p.n])}catch(e){location.hash=sid[p.n]}}
 }
 
-let dl=null;
 async function save(){
  const m=$('#savemsg');m.textContent='Making your image…';
  try{
-  if(!dl&&window.claude){try{dl=await window.claude.use('downloads')}catch(e){dl=null}}
   const c=await html2canvas($('#jersey'),{scale:3,backgroundColor:null,useCORS:true});
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));
-  if(!dl){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='UFA-Wrapped-2026-'+slug(cur.n)+'.png';document.body.appendChild(a);a.click();a.remove();m.textContent='Saved. Post it and tag @frisbee.mv!';return}
-  await dl.save({filename:'UFA-Wrapped-2026-'+slug(cur.n)+'.png',data:blob});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='UFA-Wrapped-2026-'+sid[cur.n]+'.png';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1e4);
   m.textContent='Saved. Post it and tag @frisbee.mv!';
- }catch(e){m.textContent=e&&e.code==='declined'?'Save cancelled.':'Couldn’t save: screenshot the card instead.'}
+ }catch(e){m.textContent='Couldn’t save: screenshot the card instead.'}
 }
 
 function find(q){q=q.trim().toLowerCase();if(!q)return[];return D.players.filter(p=>p.n.toLowerCase().includes(q)).sort((a,b)=>(b.n.toLowerCase().startsWith(q))-(a.n.toLowerCase().startsWith(q))||b.s-a.s).slice(0,6)}
-function sug(){const r=find($('#q').value),s=$('#sug');if(!r.length){s.hidden=true;return}
- s.innerHTML=r.map(p=>`<button type="button" data-n="${esc(slug(p.n))}">${esc(p.n)}<small>${esc(p.s)} sessions</small></button>`).join('');s.hidden=false}
+function sug(){const r=find($('#q').value);if(!r.length){open(false);return}
+ $('#sug').innerHTML=r.map(p=>`<button type="button" role="option" data-n="${esc(sid[p.n])}">${esc(p.n)}<small>${esc(p.s)} sessions</small></button>`).join('');open(true)}
 
 function group(){
  const G=D.group,Y=G.years;
  $('#growl').textContent='Average turnout went from '+Y['2025'].avg+' to '+Y['2026'].avg+' players a session, and over '+(Math.floor(G.newPeople/10)*10)+' new faces joined the UFA family.';
  const fmt=n=>n.toLocaleString('en-US');
  const pctY=Math.round(100*G.days/365);
- $('#nums').innerHTML=[[(Math.floor(G.unique/5)*5)+'+','players on the turf','From Malé to Fuvahmulah to Addu, this many of you threw a disc with us in 2026.'],[fmt(Math.floor(G.minutes/100)*100)+'+','minutes on the field','Whether training, competing or just playing for fun, we gave our time and passion to ultimate frisbee.'],[String(G.days),'days of frisbee','That\u2019s '+pctY+'% of the year! From friendly pick-ups to intense games, we kept the spirit alive all year long.'],['10','players, and we still played','Our smallest crowd of the year. Big crowd or small, the disc kept flying.']].map(c=>`<div><strong>${esc(c[0])}</strong><b>${esc(c[1])}</b><p>${esc(c[2])}</p></div>`).join('');
- const bar=(rows,unit)=>{const mx=Math.max(...rows.map(r=>r[1]));return '<div class="bars">'+rows.map(r=>`<div class="r"><span>${esc(r[0])}</span><div class="t"><div class="f${r[2]?' old':''}" style="width:${(100*r[1]/mx).toFixed(1)}%"></div></div><span class="v">${esc(r[1])}${unit}</span></div>`).join('')+'</div>'};
+ const low=G.heat.flatMap(h=>h.s).reduce((a,b)=>b[1]<a[1]?b:a);
+ $('#nums').innerHTML=[[(Math.floor(G.unique/5)*5)+'+','players on the turf','From Malé to Fuvahmulah to Addu, this many of you threw a disc with us in 2026.'],[fmt(Math.floor(G.minutes/100)*100)+'+','minutes on the field','Whether training, competing or just playing for fun, we gave our time and passion to ultimate frisbee.'],[String(G.days),'days of frisbee','That\u2019s '+pctY+'% of the year! From friendly pick-ups to intense games, we kept the spirit alive all year long.'],[String(low[1]),'players, and we still played','Our smallest crowd of the year, on '+fmtD(low[0])+'. Big crowd or small, the disc kept flying.']].map(c=>`<div><strong>${esc(c[0])}</strong><b>${esc(c[1])}</b><p>${esc(c[2])}</p></div>`).join('');
  const cols=(rows,dec)=>{const mx=Math.max(...rows.map(r=>r[1]));return '<div class="cols">'+rows.map((r,k)=>`<div class="col${k===rows.length-1?' now':''}"><span class="cv">${esc(dec?r[1].toFixed(1):r[1])}</span><div class="cb" style="height:${(100*r[1]/mx).toFixed(1)}%"></div><span class="cl">${esc(r[0])}</span></div>`).join('')+'</div>'};
- const up=(a,b)=>'+'+Math.round(100*(b-a)/a)+'%';
+ const up=(a,b)=>{const d=Math.round(100*(b-a)/a);return(d>0?'+':'')+d+'%'};
  $('#grow').innerHTML=
   `<div class="card"><h3>Players per session</h3><p class="delta">${esc(up(Y['2025'].avg,Y['2026'].avg))} <span>vs 2025</span></p>${cols([['2024',Y['2024'].avg],['2025',Y['2025'].avg],['2026',Y['2026'].avg]],1)}</div>`+
   `<div class="card"><h3>Tournament turnout</h3><p class="delta">${esc(up(42,80))} <span>since our first tournament</span></p>${cols([['5v5 · Jan 25',42],['Disc Wars 25',64],['Disc Wars 26',80]],0)}</div>`+
@@ -347,30 +339,33 @@ function group(){
  const avgs=G.heat.map(h=>h.avg),hi=Math.max(...avgs),lo=Math.min(...avgs.filter(a=>a>0));
  const therm=(v,a,b)=>{const t=Math.max(0,Math.min(1,(v-a)/Math.max(b-a,1)));const st=[[38,110,200],[47,190,170],[255,214,64],[255,140,50],[232,60,50]];const x=t*(st.length-1),i=Math.min(Math.floor(x),st.length-2),f=x-i;return 'rgb('+st[i].map((c,k)=>Math.round(c+(st[i+1][k]-c)*f)).join(',')+')'};
  const hc=v=>therm(v,lo,hi);
+ const ink=c=>c.match(/\d+/g).reduce((L,v,k)=>{v/=255;return L+[.2126,.7152,.0722][k]*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4)},0)<.195?'#fff':'#1a0f08';
  const smx=Math.max(...G.heat.flatMap(h=>h.s.map(x=>x[1])));
- $('#heat').innerHTML=G.heat.map((h,i)=>`<div class="hm" style="--hc:${hc(h.avg)}"><header><h3>${MONF[i]}</h3>${WX[i][0]}</header><div class="av">${esc(h.avg)}<small>avg players · ${esc(h.n)} session${h.n===1?'':'s'}${i===11?' so far':''}</small></div><div class="wx">${WX[i][1]}</div><div class="tiles">${h.s.map(x=>`<i style="--tc:${therm(x[1],6,Math.min(smx,50))}" title="${esc(fmtD(x[0]))}: ${esc(x[1])} players">${esc(x[1])}</i>`).join('')}</div></div>`).join('');
+ $('#heat').innerHTML=G.heat.map((h,i)=>`<div class="hm" style="--hc:${hc(h.avg)}"><header><h3>${MONF[i]}</h3>${WX[i][0]}</header><div class="av">${esc(h.avg)}<small>avg players · ${esc(h.n)} session${h.n===1?'':'s'}${i===11?' so far':''}</small></div><div class="wx">${WX[i][1]}</div><div class="tiles">${h.s.map(x=>{const c=therm(x[1],6,Math.min(smx,50));return`<i style="--tc:${c};color:${ink(c)}" title="${esc(fmtD(x[0]))}: ${esc(x[1])} players">${esc(x[1])}</i>`}).join('')}</div></div>`).join('');
 
- const lb=(t,rows,u)=>`<div class="card"><h3>${esc(t)}</h3><ol class="lb">${rows.map((r,i)=>`<li><b>${i+1}</b><span><button type="button" data-n="${esc(slug(r[0]))}">${esc(r[0])}</button>${r[2]?' + <button type="button" data-n="'+esc(slug(r[1]))+'">'+esc(r[1])+'</button>':''}</span><span>${esc(r[2]??r[1])}${esc(u)}</span></li>`).join('')}</ol></div>`;
+ const lb=(t,rows,u)=>`<div class="card"><h3>${esc(t)}</h3><ol class="lb">${rows.map((r,i)=>`<li><b>${i+1}</b><span><button type="button" data-n="${esc(sid[r[0]])}">${esc(r[0])}</button>${r[2]?' + <button type="button" data-n="'+esc(sid[r[1]])+'">'+esc(r[1])+'</button>':''}</span><span>${esc(r[2]??r[1])}${esc(u)}</span></li>`).join('')}</ol></div>`;
  $('#lead').innerHTML=lb('Most sessions',G.top,'')+lb('Longest streaks',G.streaks,' in a row')+lb('Dynamic duos · same team',G.duos,'×');
  const aw=[['The Yapper','Uraiba','443 messages'],['Most tagged','Shamin','@-ed 32 times'],['GIF lord','Afrah','8 GIFs and 17 videos'],['Sticker queen','Saya','16 stickers'],['The unsender','Moadey','8 deleted messages'],['The curious one','Areef','28 questions asked'],['Busiest chat day','18 Aug','96 messages in one day'],['Most-used emoji','✨','sent 3,795 times'],['“Ankle”','23 times','mentioned. Stretch, people.']];
  $('#aw').innerHTML=aw.map(a=>`<div><b>${esc(a[0].toUpperCase())}</b><strong>${esc(a[1])}</strong><span>${esc(a[2])}</span></div>`).join('');
  $('#pc').innerHTML=G.personas.map(p=>`<span>${esc(p[0].replace(/^The /,''))}<em>${esc(p[1])}</em></span>`).join('');
- const ch=['Shamin','Uraiba','Miflal','Piko','Saya','Fauz'].filter(n=>byS[slug(n)]);
- $('#chips').innerHTML=ch.map(n=>`<button type="button" data-n="${esc(slug(n))}">${esc(n)}</button>`).join('');
+ const ch=['Shamin','Uraiba','Miflal','Piko','Saya','Fauz'].filter(n=>sid[n]);
+ $('#chips').innerHTML=ch.map(n=>`<button type="button" data-n="${esc(sid[n])}">${esc(n)}</button>`).join('');
 }
 
-document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b&&byS[b.dataset.n]){show(byS[b.dataset.n],true);$('#sug').hidden=true;$('#q').value='';if(b.closest('.lb'))window.scrollTo({top:0,behavior:'smooth'})}else if(!e.target.closest('.search'))$('#sug').hidden=true});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b&&byS[b.dataset.n]){show(byS[b.dataset.n],true);open(false);$('#q').value='';if(b.closest('.lb'))window.scrollTo({top:0,behavior:'smooth'})}else if(!e.target.closest('.search'))open(false)});
+document.addEventListener('keydown',e=>{if(!e.target.closest('.search')||$('#sug').hidden)return;const o=[...$('#sug').children],i=o.indexOf(document.activeElement);
+ if(e.key==='Escape'){open(false);$('#q').focus()}
+ else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=e.key==='ArrowDown'?i+1:i-1;(n<0?$('#q'):o[Math.min(n,o.length-1)]).focus()}});
 $('#q').addEventListener('input',sug);
-$('#sf').addEventListener('submit',e=>{e.preventDefault();const r=find($('#q').value);if(r[0]){show(r[0],true);$('#sug').hidden=true}});
-window.addEventListener('hashchange',()=>{const p=byS[location.hash.slice(1)];if(p&&p!==cur)show(p,false)});
+$('#sf').addEventListener('submit',e=>{e.preventDefault();const r=find($('#q').value);if(r[0]){show(r[0],true);open(false);$('#q').value=''}});
+window.addEventListener('hashchange',()=>{const p=look(location.hash.slice(1));if(p&&p!==cur)show(p,false)});
 
 $('#cardslot').innerHTML='<div class="empty">Loading the squad…</div>';
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;D.players.forEach(p=>byS[slug(p.n)]=p);group();
- const h=byS[location.hash.slice(1)];
+fetch('/UFAwrapped2026/data.json').then(r=>r.json()).then(d=>{D=d;D.players.forEach(p=>{const s=slug(p.n);let k=s,i=2;while(byS[k])k=s+'-'+i++;byS[k]=p;sid[p.n]=k});group();
+ const h=look(location.hash.slice(1));
  if(h)show(h,false);else $('#cardslot').innerHTML='<div class="empty"><div><div style="font:400 34px/1.1 Anton,sans-serif;color:var(--ink)">Your jersey<br>is waiting</div><p>Type your name, or tap one of the names on the left.</p></div></div>';
 }).catch(()=>{$('#cardslot').innerHTML='<div class="empty">Couldn’t load the data. Refresh to try again.</div>'});
 }
 </script>
-<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
 </body>
 </html>
