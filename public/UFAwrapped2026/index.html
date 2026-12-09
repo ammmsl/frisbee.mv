@@ -183,14 +183,17 @@ button,input{font:inherit}
 .lb li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
 .lb li b{font:400 20px/1 Anton,sans-serif;color:var(--tealink)}
 .lb li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--soft)}
-.lb button{all:unset;cursor:pointer;font-weight:600}
-.lb button:hover,.lb button:focus-visible{text-decoration:underline}
+.lb button,.bn button{all:unset;cursor:pointer;font-weight:600}
+.lb button:hover,.lb button:focus-visible,.bn button:hover,.bn button:focus-visible{text-decoration:underline}
+.lg{font-size:28px;margin-top:40px}
+.card .bd{margin:-6px 0 6px;color:var(--soft);font-size:14px;line-height:1.4}
+.bn{margin:0;line-height:2}
 </style>
 <section class="band" style="background:var(--panel)">
  <div class="wrap">
   <h2>The iron squad</h2>
   <p class="lede">Tap a name to open their jersey.</p>
-  <div class="lead" id="lead"></div>
+  <div id="lead"></div>
  </div>
 </section>
 
@@ -343,8 +346,10 @@ function group(){
  const smx=Math.max(...G.heat.flatMap(h=>h.s.map(x=>x[1])));
  $('#heat').innerHTML=G.heat.map((h,i)=>`<div class="hm" style="--hc:${hc(h.avg)}"><header><h3>${MONF[i]}</h3>${WX[i][0]}</header><div class="av">${esc(h.avg)}<small>avg players · ${esc(h.n)} session${h.n===1?'':'s'}${i===11?' so far':''}</small></div><div class="wx">${WX[i][1]}</div><div class="tiles">${h.s.map(x=>{const c=therm(x[1],6,Math.min(smx,50));return`<i style="--tc:${c};color:${ink(c)}" title="${esc(fmtD(x[0]))}: ${esc(x[1])} players">${esc(x[1])}</i>`}).join('')}</div></div>`).join('');
 
- const lb=(t,rows,u)=>`<div class="card"><h3>${esc(t)}</h3><ol class="lb">${rows.map((r,i)=>`<li><b>${i+1}</b><span><button type="button" data-n="${esc(sid[r[0]])}">${esc(r[0])}</button>${r[2]?' + <button type="button" data-n="'+esc(sid[r[1]])+'">'+esc(r[1])+'</button>':''}</span><span>${esc(r[2]??r[1])}${esc(u)}</span></li>`).join('')}</ol></div>`;
- $('#lead').innerHTML=lb('Most sessions',G.top,'')+lb('Longest streaks',G.streaks,' in a row')+lb('Dynamic duos · same team',G.duos,'×');
+ const who=n=>sid[n]?`<button type="button" data-n="${esc(sid[n])}">${esc(n)}</button>`:esc(n);
+ const lb=b=>`<div class="card"><h3>${esc(b.t)}</h3><p class="bd">${esc(b.d)}</p><ol class="lb">${b.rows.map((r,i)=>`<li><b>${i+1}</b><span>${r[0].map(who).join(' '+esc(r[2]||'+')+' ')}</span><span>${esc(r[1])}</span></li>`).join('')}</ol></div>`;
+ const bdg=b=>`<div class="card"><h3>${esc(b.t)}</h3><p class="bd">${esc(b.d)}</p><p class="bn">${b.names.map(who).join(' · ')}</p></div>`;
+ $('#lead').innerHTML=G.boards.map(g=>`<h3 class="lg">${esc(g.t)}</h3><div class="lead">${g.boards.map(lb).join('')}</div>`).join('')+`<h3 class="lg">Badges</h3><div class="lead">${G.badges.map(bdg).join('')}</div>`;
  const aw=[['The Yapper','Uraiba','443 messages'],['Most tagged','Shamin','@-ed 32 times'],['GIF lord','Afrah','8 GIFs and 17 videos'],['Sticker queen','Saya','16 stickers'],['The unsender','Moadey','8 deleted messages'],['The curious one','Areef','28 questions asked'],['Busiest chat day','18 Aug','96 messages in one day'],['Most-used emoji','✨','sent 3,795 times'],['“Ankle”','23 times','mentioned. Stretch, people.']];
  $('#aw').innerHTML=aw.map(a=>`<div><b>${esc(a[0].toUpperCase())}</b><strong>${esc(a[1])}</strong><span>${esc(a[2])}</span></div>`).join('');
  $('#pc').innerHTML=G.personas.map(p=>`<span>${esc(p[0].replace(/^The /,''))}<em>${esc(p[1])}</em></span>`).join('');
@@ -352,7 +357,7 @@ function group(){
  $('#chips').innerHTML=ch.map(n=>`<button type="button" data-n="${esc(sid[n])}">${esc(n)}</button>`).join('');
 }
 
-document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b&&byS[b.dataset.n]){show(byS[b.dataset.n],true);open(false);$('#q').value='';if(b.closest('.lb'))window.scrollTo({top:0,behavior:'smooth'})}else if(!e.target.closest('.search'))open(false)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b&&byS[b.dataset.n]){show(byS[b.dataset.n],true);open(false);$('#q').value='';if(b.closest('#lead'))window.scrollTo({top:0,behavior:'smooth'})}else if(!e.target.closest('.search'))open(false)});
 document.addEventListener('keydown',e=>{if(!e.target.closest('.search')||$('#sug').hidden)return;const o=[...$('#sug').children],i=o.indexOf(document.activeElement);
  if(e.key==='Escape'){open(false);$('#q').focus()}
  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=e.key==='ArrowDown'?i+1:i-1;(n<0?$('#q'):o[Math.min(n,o.length-1)]).focus()}});
