@@ -8,7 +8,8 @@ Usage: python scripts/wrapped-2026-refresh.py <ufa.sqlite> <data.json> <summary.
 Attendance-derived fields are recomputed; chat-derived fields (persona, msgs, sign-up speed,
 same-team mate, chat awards) are kept, because ufa.sqlite's chat stops in June 2026.
 """
-import json, sqlite3, sys, itertools
+import csv, json, re, sqlite3, sys, itertools
+from pathlib import Path
 from collections import Counter, defaultdict
 
 DB, OUT, SUMMARY = sys.argv[1:4]
@@ -22,20 +23,34 @@ MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 W = json.load(open(OUT, encoding='utf-8'))
 G = W['group']
 c = sqlite3.connect(f'file:{DB}?mode=ro', uri=True)
-rows = c.execute("""select coalesce(p.canonical_name, a.name), a.date, s.weekday
-  from attendance a left join people p using(person_id) left join sessions s using(date)
-  where a.date <= ?""", (END,)).fetchall()
+alias = {a.strip().lower(): n for a, n in c.execute('select al.alias, p.canonical_name from aliases al join people p using(person_id)')}
+# drop sheet notes like "(New)", "(FVM)", "(11 years)" and the 🆕 marker
+clean = lambda n: re.sub(r'\s*\(.*?\)|🆕', '', n).strip(' ⁠')
+canon = lambda n: (lambda c: clean(alias[c.lower()]) if c.lower() in alias else c[:1].upper() + c[1:])(clean(n))
+rows = c.execute("""select coalesce(p.canonical_name, a.name), a.date from attendance a
+  left join people p using(person_id) where a.date <= ?""", (END,)).fetchall()
+# Non-paying attendees (first-timers, guests, juniors) are named only in Session Input's 'New Person' column.
+sheet = csv.DictReader(open(Path(DB).parent / 'raw' / 'Session Input.csv', encoding='utf-8'))
+rows += [(n, r['Date'][:10]) for r in sheet if r['Date'] and r['Date'][:10] <= END for n in r['New Person'].split(',') if n.strip()]
+# Real Pax = paying + non-paying bodies, including guests nobody wrote a name for.
+sess = {d: (w, int(rp)) for d, w, rp in c.execute('select date, weekday, real_pax from sessions where date <= ?', (END,))}
 
 # Distinct person-days: a player paying for guests appears several times on one date.
 att, alltime, first = defaultdict(set), defaultdict(set), {}
-pres, wday = defaultdict(set), {}
-for n, d, w in rows:
+pres = defaultdict(set)
+for n, d in rows:
+    n = canon(n)
+    if len(n) < 2 or '+' in n: continue  # "Raunaq+1", "E": unnamed guests, still counted in Real Pax
     alltime[n].add(d)
     first[n] = min(first.get(n, d), d)
     if d >= '2026-01-01':
-        att[n].add(d); pres[d].add(n); wday[d] = w
+        att[n].add(d); pres[d].add(n)
 s25 = {n: sum(1 for d in alltime[n] if d.startswith('2025')) for n in alltime}
-D = sorted(pres); N = len(D); size = {d: len(pres[d]) for d in D}
+D = sorted(pres); N = len(D)
+wday = {d: sess[d][0] for d in D}
+named = Counter(d for v in alltime.values() for d in v)
+pax = lambda d: max(sess.get(d, (None, 0))[1], named[d])  # the sheet's Real Pax is sometimes 1-2 under the names
+size = {d: pax(d) for d in D}
 s = {n: len(v) for n, v in att.items()}
 rank = {n: 1 + sum(m > s[n] for m in s.values()) for n in s}
 
@@ -55,6 +70,9 @@ pending = {r[1]: float(r[2]) for r in json.load(open(SUMMARY, encoding='utf-8'))
 
 # ---- players -------------------------------------------------------------------------------
 old = {p['n']: p for p in W['players']}
+WHY = {'Debut': 'Your first year on the turf. Welcome to the family!',
+       'Sequel': 'Took 2025 off, came back for the sequel. Missed you.',
+       'Consistent': 'Week in, week out. The backbone of the turf.', 'Chill': 'Plays when the vibe is right. Respect.'}
 NEW = dict(mate=None, mateN=0, speedLabel=None, delay=None, clock=None, firstN=0, msgs=0,
            persona='The Lurker', personaWhy='Reads everything, says nothing. Mysterious.', emoji=None)
 players = []
@@ -68,10 +86,12 @@ for n in sorted(att, key=str.lower):
              month=max(months, key=lambda m: (months[m], -m)), anchor=sum(size[d] <= 15 for d in att[n]),
              pending=round(pending.get(n, 0), 2))
     if p.get('emoji') == '✨': p['emoji'] = None  # ✨ is in every sign-up list template, not anyone's favourite
-    if n not in old:
-        p['word'], p['wordWhy'] = ('Debut', 'Your first year on the turf. Welcome to the family!') if p['rookie'] \
-            else ('Chill', 'Plays when the vibe is right. Respect.')
-    w = p['word']
+    w = old[n]['word'] if n in old else None
+    # Attendance words must still hold now that non-paying visits count (a free 2025 trial ends a 2026 'Debut').
+    holds = {'Debut': p['rookie'], 'Sequel': not p['s25'] and not p['rookie'], 'Level Up': p['s'] > p['s25'] and not p['rookie']}
+    if w is None or not holds.get(w, True) or (p['rookie'] and w != 'Debut'):
+        w = 'Debut' if p['rookie'] else 'Sequel' if not p['s25'] else 'Level Up' if p['s'] > p['s25'] else 'Consistent' if p['s'] >= 15 else 'Chill'
+        p['word'], p['wordWhy'] = w, WHY.get(w, '')
     if w == 'Level Up': p['wordWhy'] = f"{p['s'] - p['s25']} more sessions than 2025."
     if w == 'Unstoppable': p['wordWhy'] = f"{p['streak']} sessions in a row. Rain, ferries, nothing stopped you."
     if w == 'Legendary': p['wordWhy'] = f'Top 5 attendance out of {len(att)} players.'
@@ -84,6 +104,12 @@ for p in players:
     if bad: print('word check:', p['n'], p['word'], p['s'], p['s25'], p['rank'], file=sys.stderr)
 
 # ---- club numbers --------------------------------------------------------------------------
+years = {}
+for y in ('2024', '2025', '2026'):
+    ds = sorted({d for v in alltime.values() for d in v if d.startswith(y)})
+    tot = [pax(d) for d in ds]
+    years[y] = {'sessions': len(ds), 'players': sum(any(d.startswith(y) for d in v) for v in alltime.values()),
+                'avg': round(sum(tot) / len(ds), 1), 'total': sum(tot)}
 heat = []
 for m in range(1, 13):
     ds = [d for d in D if int(d[5:7]) == m]
@@ -91,7 +117,7 @@ for m in range(1, 13):
 days = len(set(D) | OTHER_DAYS)
 tues = [d for d in D if wday[d] == 'Tuesday']; fris = [d for d in D if wday[d] == 'Friday']
 G.update(
-    years={**G['years'], '2026': {'sessions': N, 'players': len(att), 'avg': round(sum(size.values()) / N, 1), 'total': sum(size.values())}},
+    years=years,
     heat=heat, days=days, minutes=days * 180, lastdate=D[-1],
     lowest=min(([d, size[d]] for d in D), key=lambda x: x[1]), biggest=max(([d, size[d]] for d in D), key=lambda x: x[1]),
     tue=[len(tues), round(sum(size[d] for d in tues) / len(tues), 1)], fri=[len(fris), round(sum(size[d] for d in fris) / len(fris), 1)],
@@ -168,7 +194,8 @@ W['players'], W['total'] = players, len(players)
 json.dump(W, open(OUT, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
 
 # self-check
-assert sum(p['s'] for p in players) == G['years']['2026']['total']
+assert all(len(pres[d]) <= size[d] for d in D), [(d, len(pres[d]), size[d]) for d in D if len(pres[d]) > size[d]]
 assert all(p['duoN'] <= min(p['s'], s[p['duo']]) for p in players)
 assert G['top'][0][1] == max(s.values()) and len(G['heat']) == 12 and sum(h['n'] for h in heat) == N
-print(f"{N} sessions, {len(players)} players, {G['years']['2026']['total']} player-sessions, {days} days of frisbee")
+print(f"{N} sessions, {len(players)} named players, {G['years']['2026']['total']} attendances, {days} days of frisbee",
+      f"| new in 2026: {sum(p['rookie'] for p in players)} | years: {G['years']}")
