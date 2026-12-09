@@ -67,6 +67,7 @@ for n in sorted(att, key=str.lower):
              tue=sum(wday[d] == 'Tuesday' for d in att[n]), fri=sum(wday[d] == 'Friday' for d in att[n]),
              month=max(months, key=lambda m: (months[m], -m)), anchor=sum(size[d] <= 15 for d in att[n]),
              pending=round(pending.get(n, 0), 2))
+    if p.get('emoji') == '✨': p['emoji'] = None  # ✨ is in every sign-up list template, not anyone's favourite
     if n not in old:
         p['word'], p['wordWhy'] = ('Debut', 'Your first year on the turf. Welcome to the family!') if p['rookie'] \
             else ('Chill', 'Plays when the vibe is right. Respect.')
